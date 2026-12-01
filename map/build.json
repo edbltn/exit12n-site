@@ -1,5 +1,5 @@
 {
- "build": "20261201T030021Z-643e0cf",
+ "build": "20261201T163949Z-d14c78e",
  "entry": "assets/index-DlRBrF4x.js",
  "css": [
   "assets/index-DvNeBVub.css"
@@ -11,6 +11,6 @@
  },
  "content": "9a735b0ccd7e11fddbcc79e7e856422f06be19b5036b9a6f16d2f31f25832e79",
  "env": "production",
- "commit": "643e0cfa3f45a09cb5e49667e9d444b63ad8fabd",
+ "commit": "d14c78e4a14356790edd37b89d28edf6f4aed1a4",
  "area": ""
 }
