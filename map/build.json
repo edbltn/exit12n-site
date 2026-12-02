@@ -1,16 +1,16 @@
 {
- "build": "20261201T181840Z-d9f652d",
- "entry": "assets/index-CdpDoO0W.js",
+ "build": "20261202T031138Z-70dbfb6",
+ "entry": "assets/index-Q1uww8Tv.js",
  "css": [
-  "assets/index-53SV_Okd.css"
+  "assets/index-DvNeBVub.css"
  ],
  "integrity": {
-  "assets/20-route-in-a-worker-DDSwfMdG.js": "sha384-nyYeS4vbjZNppf0gQJHPvDA0avN1cl50sfmx1ybnntCrfA3RzWT/wEZQUFR3pS73",
-  "assets/index-53SV_Okd.css": "sha384-vV9Fg0vxkgtxDN06spMK9aF1bym55xH1ROZ394CplxqMI7fmmuUrPDh+0QfFi5K4",
-  "assets/index-CdpDoO0W.js": "sha384-jpdPMJkhPvP4daBW7ManWhmtvBG6UyLZhzpyvMxzv6ynTLrEeGQPIl3n4pB5d7te"
+  "assets/20-route-in-a-worker-B0UnfRj9.js": "sha384-mk4quRvHbHshlW6a7Xi+PosGnovm3LGG2XY2x5/7Q2nYDi5ORX12UBS2XoYA97iv",
+  "assets/index-DvNeBVub.css": "sha384-iSaJ5mSC2n8yWUqrkG2YnJzVUVNegpmjjR3J+OBwDJvjc32a6iDvDLsFABAZkHTv",
+  "assets/index-Q1uww8Tv.js": "sha384-WWf5r5Xd+biikvwmP/dJuTlMmfg5UsBv+PvRchv5y1aMmAuQ2DBuxmv7yBYynr0P"
  },
- "content": "79138742608d39f93dacde4657838fc087ebe75a8c0fedb9efae12ea68c9f94e",
+ "content": "de97801e18ead04c12154cb0b10eb5c57b8c774e20560e5c20201efc807bc491",
  "env": "production",
- "commit": "d9f652dfbb0777be6d6578fe11296c8598ce0f3c",
+ "commit": "70dbfb6e8082ebcdc425b2a5fce4fb74c8608959",
  "area": ""
 }
