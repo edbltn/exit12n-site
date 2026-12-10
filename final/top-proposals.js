@@ -5766,7 +5766,7 @@ function vi(t, e) {
 function bi(t) {
   return h.array($r).parse(t).map(Pr);
 }
-const ki = "https://exit12n-api-katze52zaq-uc.a.run.app/api".replace(/\/$/, "");
+const ki = "https://exit12n-api-shield.eric-72c.workers.dev/api".replace(/\/$/, "");
 function _i(t) {
   const e = [];
   for (let r = 0; r < t.cells.length; ) {
