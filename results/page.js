@@ -9,7 +9,7 @@ import { formatHash, parseHash, sectionOf } from "./filters.js";
 import { alongRamp, byType, clampWindow, halfBar, keep, labelled, lanes, pageOf, radius, voteStep } from "./views.js";
 
 const REFRESH_S = 15;
-const API = "https://exit12n-api-katze52zaq-uc.a.run.app/api/submissions";
+const API = "https://exit12n-api-shield.eric-72c.workers.dev/api/submissions";
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 const SOURCES = LOCAL ? ["api/submissions", API] : [API];
 const FIRST = 10; // rows shown before "Show all", in each list

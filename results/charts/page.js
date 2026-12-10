@@ -4,7 +4,7 @@ import { build, bubbleOpacity, forPersonas, nextPersona, pageOf, parsePersonaHas
 import { layoutLine, station } from "./layout.js";
 
 const REFRESH_S = 15;
-const API = "https://exit12n-api-katze52zaq-uc.a.run.app/api/submissions";
+const API = "https://exit12n-api-shield.eric-72c.workers.dev/api/submissions";
 // The API answers browsers on exit12n.org. On a local test server it does not, so serve.py forwards it at api/.
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 const SOURCES = LOCAL ? ["api/submissions", API] : [API];
