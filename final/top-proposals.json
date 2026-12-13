@@ -1,14 +1,14 @@
 {
- "at": "2026-12-10T16:50:55.759Z",
+ "at": "2026-12-13T17:59:06.466Z",
  "api": "https://exit12n-api-shield.eric-72c.workers.dev/api",
  "selected": [
   "677c21af-b192-4f6b-9a20-39b4ecab8602",
+  "fcfde320-a983-4be8-9513-81f0db65d307",
+  "874bdac4-bc3c-424a-8d5b-8f2f53139aa5",
   "fa20e560-4c0a-43ef-9cb3-49aa5b003ad7",
   "ed0aa781-4a57-41f8-b740-d8ba934113ed",
   "b3b2fdbf-f874-42c6-b32e-0ee2a96434d1",
   "f8a75e72-89b8-4eaf-a391-fe486ab50220",
-  "874bdac4-bc3c-424a-8d5b-8f2f53139aa5",
-  "fcfde320-a983-4be8-9513-81f0db65d307",
   "6a536daa-df0e-40a8-b6d1-94a6831b05b2",
   "f9275f1f-d729-4152-a451-89fe30c79d4c",
   "5bcd4ddd-4864-4f2f-91ec-70fc68542fa1",
@@ -91,7 +91,8 @@
   "0e5ce255-f11b-4181-b442-ec7f144c9d5f",
   "051e21f6-cd6a-45dd-8073-69d44634f217",
   "ca743110-fbcd-4863-a98c-208cd57653a5",
-  "99830420-d15d-46ae-9479-f296e0b84157"
+  "99830420-d15d-46ae-9479-f296e0b84157",
+  "c6105c45-6d45-411b-8013-f8bb4847b3ae"
  ],
  "rows": [
   {
@@ -140,6 +141,104 @@
    "votesAgainst": 0,
    "score": 2,
    "createdAt": 1793832384117
+  },
+  {
+   "id": "fcfde320-a983-4be8-9513-81f0db65d307",
+   "title": "Tennis court",
+   "typeId": "tennis-court",
+   "kind": "point",
+   "change": null,
+   "shape": "square",
+   "widthM": 27.392410053517608,
+   "lengthM": null,
+   "rotationDeg": 120,
+   "coords": [
+    [
+     -310.58,
+     -455.25
+    ]
+   ],
+   "latLon": [
+    [
+     40.8135604,
+     -73.9647236
+    ]
+   ],
+   "centre": {
+    "lat": 40.8135605,
+    "lon": -73.9647236
+   },
+   "areaM2": 750.3,
+   "alongRamp": {
+    "way": 1,
+    "alongM": 394.8,
+    "offM": 3.9
+   },
+   "landCover": [
+    {
+     "type": "park ground (grass, leaf litter)",
+     "share": 0.54
+    },
+    {
+     "type": "roadbed",
+     "share": 0.27
+    },
+    {
+     "type": "lawn",
+     "share": 0.19
+    }
+   ],
+   "votesFor": 3,
+   "votesAgainst": 1,
+   "score": 2,
+   "createdAt": 1793832579054
+  },
+  {
+   "id": "874bdac4-bc3c-424a-8d5b-8f2f53139aa5",
+   "title": "Tennis court",
+   "typeId": "tennis-court",
+   "kind": "point",
+   "change": null,
+   "shape": "square",
+   "widthM": 30.43200239012094,
+   "lengthM": null,
+   "rotationDeg": 120,
+   "coords": [
+    [
+     -288.38,
+     -470.77
+    ]
+   ],
+   "latLon": [
+    [
+     40.813421,
+     -73.9644601
+    ]
+   ],
+   "centre": {
+    "lat": 40.813421,
+    "lon": -73.9644601
+   },
+   "areaM2": 926.1,
+   "alongRamp": {
+    "way": 1,
+    "alongM": 393,
+    "offM": 23.1
+   },
+   "landCover": [
+    {
+     "type": "park ground (grass, leaf litter)",
+     "share": 0.875
+    },
+    {
+     "type": "lawn",
+     "share": 0.125
+    }
+   ],
+   "votesFor": 2,
+   "votesAgainst": 1,
+   "score": 1,
+   "createdAt": 1793832549290
   },
   {
    "id": "fa20e560-4c0a-43ef-9cb3-49aa5b003ad7",
@@ -328,104 +427,6 @@
    "votesAgainst": 0,
    "score": 1,
    "createdAt": 1795377354364
-  },
-  {
-   "id": "874bdac4-bc3c-424a-8d5b-8f2f53139aa5",
-   "title": "Tennis court",
-   "typeId": "tennis-court",
-   "kind": "point",
-   "change": null,
-   "shape": "square",
-   "widthM": 30.43200239012094,
-   "lengthM": null,
-   "rotationDeg": 120,
-   "coords": [
-    [
-     -288.38,
-     -470.77
-    ]
-   ],
-   "latLon": [
-    [
-     40.813421,
-     -73.9644601
-    ]
-   ],
-   "centre": {
-    "lat": 40.813421,
-    "lon": -73.9644601
-   },
-   "areaM2": 926.1,
-   "alongRamp": {
-    "way": 1,
-    "alongM": 393,
-    "offM": 23.1
-   },
-   "landCover": [
-    {
-     "type": "park ground (grass, leaf litter)",
-     "share": 0.875
-    },
-    {
-     "type": "lawn",
-     "share": 0.125
-    }
-   ],
-   "votesFor": 2,
-   "votesAgainst": 1,
-   "score": 1,
-   "createdAt": 1793832549290
-  },
-  {
-   "id": "fcfde320-a983-4be8-9513-81f0db65d307",
-   "title": "Tennis court",
-   "typeId": "tennis-court",
-   "kind": "point",
-   "change": null,
-   "shape": "square",
-   "widthM": 27.392410053517608,
-   "lengthM": null,
-   "rotationDeg": 120,
-   "coords": [
-    [
-     -310.58,
-     -455.25
-    ]
-   ],
-   "latLon": [
-    [
-     40.8135604,
-     -73.9647236
-    ]
-   ],
-   "centre": {
-    "lat": 40.8135605,
-    "lon": -73.9647236
-   },
-   "areaM2": 750.3,
-   "alongRamp": {
-    "way": 1,
-    "alongM": 394.8,
-    "offM": 3.9
-   },
-   "landCover": [
-    {
-     "type": "park ground (grass, leaf litter)",
-     "share": 0.54
-    },
-    {
-     "type": "roadbed",
-     "share": 0.27
-    },
-    {
-     "type": "lawn",
-     "share": 0.19
-    }
-   ],
-   "votesFor": 2,
-   "votesAgainst": 1,
-   "score": 1,
-   "createdAt": 1793832579054
   },
   {
    "id": "6a536daa-df0e-40a8-b6d1-94a6831b05b2",
@@ -46767,10 +46768,57 @@
    "votesAgainst": 0,
    "score": 2,
    "createdAt": 1795378276663
+  },
+  {
+   "id": "c6105c45-6d45-411b-8013-f8bb4847b3ae",
+   "title": "Amphitheater",
+   "typeId": "amphitheater",
+   "kind": "point",
+   "change": null,
+   "shape": "circle",
+   "widthM": 16,
+   "lengthM": null,
+   "rotationDeg": 0,
+   "coords": [
+    [
+     0.13,
+     -19.52
+    ]
+   ],
+   "latLon": [
+    [
+     40.8174746,
+     -73.9610355
+    ]
+   ],
+   "centre": {
+    "lat": 40.8174747,
+    "lon": -73.9610354
+   },
+   "areaM2": 201.1,
+   "alongRamp": {
+    "way": 1,
+    "alongM": 940.7,
+    "offM": 16.6
+   },
+   "landCover": [
+    {
+     "type": "lawn",
+     "share": 0.82
+    },
+    {
+     "type": "sidewalk",
+     "share": 0.18
+    }
+   ],
+   "votesFor": 1,
+   "votesAgainst": 0,
+   "score": 1,
+   "createdAt": 1797171764331
   }
  ],
  "approximate": false,
- "branchPoints": 18,
+ "branchPoints": 17,
  "phase": 28,
- "proposals": 134
+ "proposals": 136
 }
