@@ -1,6 +1,7 @@
 // Draw the three charts from the live submissions and keep them fresh.
 // Every name, colour and number drawn comes from the live data or from park.json (the app's own files).
-import { build, bubbleOpacity, forPersonas, nextPersona, pageOf, parsePersonaHash, personaHash, streamOpacity, themesLead, voteText, where } from "./model.js";
+import { build, bubbleOpacity, forPersonas, nextPersona, pageOf, parsePersonaHash, personaHash, streamOpacity, themesLead, voteText, where } from "./model.js?v=20261213b";
+import { hasSupport } from "../has-support.js";
 import { layoutLine, station } from "./layout.js";
 
 const REFRESH_S = 15;
@@ -221,7 +222,7 @@ function drawThemes(model, park, W) {
   let y = 6;
   for (const t of model.themes) {
     const n = t.items.length;
-    const summary = `${n} ${n === 1 ? "drawing" : "drawings"}, ${people(t.people)}`;
+    const summary = `${n} ${n === 1 ? "proposal" : "proposals"}, ${people(t.people)}`;
     if (narrow) {
       parts.push(`<text x="0" y="${y + 15}" font-size="16" fill="${INK}">${esc(t.label)}<tspan fill="${SOFT}" font-size="13.5" dx="8">${summary}</tspan></text>`);
       y += 24;
@@ -240,7 +241,7 @@ function drawThemes(model, park, W) {
     y += lines * STEP + (narrow ? 14 : 11);
   }
   const H = y + 4;
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Every drawing on the map as a square, in rows by kind of idea">${parts.join("")}</svg>`;
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Every proposal on the map as a square, in rows by kind of idea">${parts.join("")}</svg>`;
 }
 
 // ---------- the page ----------
@@ -296,8 +297,8 @@ function render(subs) {
   const who = forWords();
   $("title").textContent = view ? (who ? `Exit 12N: what the map says for ${who}` : "Exit 12N: no one chosen") : "Exit 12N: what the map says so far";
   $("counts").textContent = view
-    ? (who ? `${c.drawings} of ${c.allDrawings} drawings, from ${people(c.people)}` : `${c.allDrawings} drawings`)
-    : `${c.drawings} drawings and ${c.votes} votes from ${people(c.people)}`;
+    ? (who ? `${c.drawings} of ${c.allDrawings} proposals, from ${people(c.people)}` : `${c.allDrawings} proposals`)
+    : `${c.drawings} proposals and ${c.votes} votes from ${people(c.people)}`;
   drawPersonas(subs);
 
   const paths = st.proposed.length;
@@ -319,7 +320,7 @@ function render(subs) {
   const lead = model.ranked.slice(0, 3).map((g) => g.name);
   const contested = model.ranked.filter((g) => g.against > 0).length;
   $("shortlist-lead").textContent = lead.length
-    ? `Out front: ${lead.join(", ")}.${contested ? ` ${contested} of ${c.proposals} have someone against.` : ""}`
+    ? `Out front: ${lead.join(", ")}.${contested ? ` ${contested} of these ${c.proposals} have someone against.` : ""}`
     : who ? `No one has drawn anything yet that is for ${who}.` : "Choose a persona above to see what the map says for them.";
   const page = pageOf(model.ranked, shortPage);
   shortPage = page.page; // a list that got shorter leaves the reader on its last page
@@ -331,7 +332,7 @@ function render(subs) {
   const first = model.themes[0];
   $("themes-lead").textContent = themesLead(model.themes);
   $("themes").innerHTML = first ? drawThemes(model, park, W) : "";
-  $("rules").textContent = `Drawings of the same thing within ${park.config.reachM} m along the ramp are one proposal.`;
+  $("rules").textContent = `Where people proposed the same thing within ${park.config.reachM} m along the ramp, the shortlist shows it once.`;
 }
 
 let refreshing = false; // one rebuild at a time: a check that finds the last one still running is skipped (Eric, 2026-11-22 14:40)
@@ -353,8 +354,9 @@ async function refresh() {
       }
     }
     if (text === null) throw error;
-    const subs = JSON.parse(text);
-    if (!Array.isArray(subs)) throw new Error("not a list");
+    const all = JSON.parse(text);
+    if (!Array.isArray(all)) throw new Error("not a list");
+    const subs = all.filter(hasSupport);
     lastGood = new Date();
     const changed = text !== lastJson;
     // the final map's selection follows the same data: ask again when the data changed, or, while it has never

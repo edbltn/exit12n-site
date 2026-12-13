@@ -68,7 +68,7 @@ export function alongRamp(groups, data, who, at) {
   return {
     bubbles: kept.filter((g) => g.on && g.kind === "point" && !/^remove-/.test(g.typeId)).map(dress).filter((b) => b.areaM2 > 0),
     streams: kept.filter((g) => g.on && g.kind === "line" && g.for > 0).map(dress),
-    off: kept.filter((g) => !g.on).length,
+    off: kept.filter((g) => !g.on).reduce((n, g) => n + g.members.length, 0), // each proposal, not each entry
   };
 }
 

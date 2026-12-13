@@ -4,19 +4,12 @@
 // and what each group gets. Everything starts on; the address keeps what is switched off (#for=...&in=...).
 // Live: the drawings and votes come from the Exit 12N API every 15 seconds, read and grouped as the charts read them.
 import { bubbleOpacity, build, rank, themes, where } from "./charts/model.js";
+import { esc, mapLink, watch } from "./live.js";
 import { offers, voteWords } from "./offers.js";
 import { formatHash, parseHash, sectionOf } from "./filters.js";
-import { alongRamp, byType, clampWindow, halfBar, keep, pageOf, radius, settle, voteStep } from "./views.js?v=20261213";
+import { alongRamp, byType, clampWindow, halfBar, keep, pageOf, radius, settle, voteStep } from "./views.js?v=20261213b";
 
-const REFRESH_S = 15;
-const API = "https://exit12n-api-shield.eric-72c.workers.dev/api/submissions";
-const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
-const SOURCES = LOCAL ? ["api/submissions", API] : [API];
 const FIRST = 10; // rows shown before "Show all", in each list
-/** A proposal on the live map, as its share link opens it (Eric, 11/24 21:26: the links resolve to production, wherever
- *  this page is served): the map at exit12n.org/map/, `?p=` the proposal's whole id (82-link-to-a-proposal reads it). */
-const MAP = "https://exit12n.org/map/";
-const mapLink = (id) => `${MAP}?p=${encodeURIComponent(id)}`;
 /** Proposals by votes, a page at a time (round 12): twenty in two tables of ten side by side; ten, one table, on a phone. */
 const ONE_COLUMN = "(max-width: 860px)";
 const perPage = () => (matchMedia(ONE_COLUMN).matches ? 10 : 20);
@@ -31,15 +24,11 @@ function sayHeight() {
 }
 
 const $ = (id) => document.getElementById(id);
-const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 let data = null; // personas.json: the four groups, their aliases, the sections, the kinds' labels, featured proposals
 let park = null; // charts/park.json
 let who = [];
 let at = [];
-let lastText = "";
-let lastSubs = null;
 let model = null;
-let lastGood = null;
 const open = { top: false, types: false, offers: false }; // "Show all" per list
 let win = null; // the zoom window [a, b] in meters along the ramp
 
@@ -65,8 +54,8 @@ function drawPicker() {
     b.setAttribute("aria-pressed", String(at.includes(b.dataset.at)));
   }
   if (model) { // proposals for that group in the places on; proposals in that place for the groups on
-    for (const b of $("who").querySelectorAll(".chip")) b.querySelector(".n").textContent = keep(model.groups, data, [b.dataset.who], at).length;
-    for (const b of $("where").querySelectorAll(".chip")) b.querySelector(".n").textContent = keep(model.groups, data, who, [b.dataset.at]).length;
+    for (const b of $("who").querySelectorAll(".chip")) b.querySelector(".n").textContent = keep(model.items, data, [b.dataset.who], at).length;
+    for (const b of $("where").querySelectorAll(".chip")) b.querySelector(".n").textContent = keep(model.items, data, who, [b.dataset.at]).length;
   }
   $("tools").hidden = who.length === data.personas.length && at.length === data.sections.length;
 }
@@ -99,14 +88,14 @@ function drawTop(groups) {
   const nums = Array.from({ length: pg.pages }, (_, k) => `<button type="button" data-page="${k}"${k === pg.page ? ' aria-current="page"' : ""} aria-label="Page ${k + 1}">${k + 1}</button>`).join("");
   $("top-pages").innerHTML = pg.pages > 1
     ? `<button type="button" data-page="${pg.page - 1}"${pg.page === 0 ? " disabled" : ""}>Previous</button>${nums}<button type="button" data-page="${pg.page + 1}"${pg.page === pg.pages - 1 ? " disabled" : ""}>Next</button><span class="count">${pg.from}–${pg.to} of ${pg.total}</span>`
-    : pg.total ? `<span class="count">${pg.total} ${pg.total === 1 ? "proposal" : "proposals"}</span>` : "";
+    : pg.total ? `<span class="count">${pg.from}–${pg.to} of ${pg.total}</span>` : "";
 }
 
 function drawTypes(items) {
   const rows = byType(items, data.kinds);
   const shown = open.types ? rows : rows.slice(0, FIRST);
   const most = Math.max(1, ...rows.map((r) => r.for));
-  $("types").innerHTML = shown.map((r) => `<li><span>${esc(r.label)} <span class="n">${r.drawings} ${r.drawings === 1 ? "drawing" : "drawings"}</span></span>` +
+  $("types").innerHTML = shown.map((r) => `<li><span>${esc(r.label)} <span class="n">${r.drawings} ${r.drawings === 1 ? "proposal" : "proposals"}</span></span>` +
     `<span class="bar" title="${esc(voteWords(r.for, r.against))}"><i style="width:${((r.for / most) * 4.5).toFixed(2)}rem"></i>${r.for}</span></li>`).join("");
   more("types", FIRST, rows.length);
 }
@@ -116,7 +105,7 @@ function drawSquares(items) {
   const tip = (it) => `${it.name}: ${voteWords(it.for, it.against)}`;
   $("squares").innerHTML = rows.map((r) => `<div class="fam"><span>${esc(r.label)}</span><div class="boxes">` +
     r.items.map((it) => `<a class="v${voteStep(it.for)}" href="${mapLink(it.id)}" target="_top" title="${esc(tip(it))}" aria-label="${esc(tip(it))}"></a>`).join("") + `</div></div>`).join("");
-  $("shade-key").innerHTML = ["no one for it yet", "1 person for it", "2", "3", "4 or more"].map((t, i) => `<span><a class="v${i}" aria-hidden="true"></a>${t}</span>`).join("");
+  $("shade-key").innerHTML = ["1 person for it", "2", "3", "4 or more"].map((t, i) => `<span><a class="v${i + 1}" aria-hidden="true"></a>${t}</span>`).join("");
   $("shade-key").classList.add("squares");
 }
 
@@ -298,10 +287,11 @@ function render(subs) {
   const whoWords = who.length === data.personas.length ? "walkers, gardeners, kids and everyone else" : and(who.map((id) => plural[id] ?? P(id).name));
   const places = data.sections.filter((s) => at.includes(s.id)).map((s) => (s.off ? "off the ramp" : `at the ${s.name.toLowerCase()}`));
   const atWords = at.length === data.sections.length ? "on and around the ramp" : and(places);
-  const n = groups.length;
+  const n = items.length;
+  const once = groups.length < n ? ` Where people proposed the same thing in the same place, we show it once, so you will see ${groups.length} here.` : "";
   $("summary").textContent = !who.length ? "Switch on someone above to see what the map offers them."
     : !at.length ? "Switch on a part of the ramp above."
-      : n ? `${n} ${n === 1 ? "proposal serves" : "proposals serve"} ${whoWords} ${atWords}, from ${items.length} ${items.length === 1 ? "drawing" : "drawings"}.`
+      : n ? `${n} ${n === 1 ? "proposal serves" : "proposals serve"} ${whoWords} ${atWords}.${once}`
         : `Nothing on the map serves ${whoWords} ${atWords} yet.`;
   drawTop(groups);
   drawTypes(items);
@@ -310,33 +300,6 @@ function render(subs) {
   if (win && (win[0] > 0.5 || win[1] < model.m.length - 0.5)) { const keepWin = win; win = null; drawAlong(); win = keepWin; }
   drawAlong();
   drawOffers(model.groups.filter((g) => at.includes(sectionOf(g, data.sections))));
-}
-
-let refreshing = false; // one fetch at a time, as the charts do
-async function refresh() {
-  if (refreshing) return;
-  refreshing = true;
-  try {
-    let text = null, error = null;
-    for (const src of SOURCES) {
-      try {
-        const r = await fetch(src, { cache: "no-store" });
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        text = await r.text();
-        break;
-      } catch (e) { error = e; }
-    }
-    if (text === null) throw error;
-    const subs = JSON.parse(text);
-    if (!Array.isArray(subs)) throw new Error("not a list");
-    lastGood = new Date();
-    if (text !== lastText) { lastText = text; lastSubs = subs; render(subs); }
-    $("status").textContent = `Live. Last checked ${lastGood.toLocaleTimeString("en-US")}; checks every ${REFRESH_S} seconds.`;
-    $("status").classList.remove("stale");
-  } catch (e) {
-    $("status").textContent = lastGood ? `The live data did not answer just now. Showing what it said at ${lastGood.toLocaleTimeString("en-US")}.` : `The live data is not answering (${e.message}). Trying again every ${REFRESH_S} seconds.`;
-    $("status").classList.add("stale");
-  } finally { refreshing = false; }
 }
 
 function set(nextWho, nextAt) {
@@ -386,8 +349,7 @@ async function start() {
   if (EMBED) { new ResizeObserver(sayHeight).observe(document.querySelector("main")); addEventListener("load", sayHeight); }
   // the names are laid out by their width, so once the site's typeface is in they are laid out again
   document.fonts.load('12px "DM Sans"').then(() => model && render(), () => {});
-  await refresh();
+  await watch(render, $("status"));
   sayHeight();
-  setInterval(refresh, REFRESH_S * 1000);
 }
 start();

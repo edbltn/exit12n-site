@@ -1,0 +1,26 @@
+/* A table of proposals with their votes: the results page's rankings and the list at /proposals/. */
+:root { --vote-for: var(--rule); --vote-against: #d1343b; }
+:root[data-theme="dark"] { --vote-against: #ff7b80; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --vote-against: #ff7b80; } }
+.vk-for { color: var(--vote-for); }
+.vk-against { color: var(--vote-against); }
+table.top { width: 100%; border-collapse: collapse; font-size: var(--fs-small); font-variant-numeric: lining-nums tabular-nums; }
+table.top th { text-align: left; font-weight: 700; color: var(--ink-soft); border-bottom: 1px solid var(--ink); padding: 0.3rem 0.4rem 0.3rem 0; }
+table.top th.n { text-align: right; }
+table.top td { border-bottom: 0.5px solid var(--hairline); padding: 0.45rem 0.4rem 0.45rem 0; vertical-align: top; }
+table.top td.rank { color: var(--ink-faint); width: 1.8rem; }
+table.top td a { color: var(--ink); font-weight: 700; text-decoration-thickness: 0.5px; text-underline-offset: 0.18em; }
+table.top .times, table.top .at { color: var(--ink-faint); font-weight: 400; }
+table.top .at { display: block; }
+table.top td.votes { width: 40%; }
+/* a diverging bar (round 12): one middle line; against grows left from it in red, for grows right in the campaign blue */
+.bars { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: 1.2rem; }
+.bars .against, .bars .for { display: flex; align-items: center; gap: 0.3rem; min-width: 0; min-height: 1.1rem; }
+.bars .against { justify-content: flex-end; border-right: 1px solid var(--ink); padding-right: 2px; }
+.bars .for { padding-left: 2px; }
+.bars i { display: block; flex: none; height: 0.7rem; border-radius: 1px; }
+.bars .for i { background: var(--vote-for); }
+.bars .against i { background: var(--vote-against); }
+.bars b { font-weight: 400; flex: none; }
+.bars .for b { color: var(--vote-for); }
+.bars .against b { color: var(--vote-against); }

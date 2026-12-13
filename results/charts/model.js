@@ -463,8 +463,8 @@ export function themesLead(list) {
   if (!first) return "Nothing drawn yet.";
   const most = [...list].sort((a, b) => b.items.length - a.items.length)[0];
   return most === first || most.items.length === first.items.length
-    ? `${first.label} leads, with ${first.people} ${first.people === 1 ? "person" : "people"} and ${first.items.length} ${first.items.length === 1 ? "drawing" : "drawings"}.`
-    : `Most people: ${first.label} (${first.people}). Most drawings: ${most.label} (${most.items.length}).`;
+    ? `${first.label} leads, with ${first.people} ${first.people === 1 ? "person" : "people"} and ${first.items.length} ${first.items.length === 1 ? "proposal" : "proposals"}.`
+    : `Most people: ${first.label} (${first.people}). Most proposals: ${most.label} (${most.items.length}).`;
 }
 
 /** A stretch in words: its metres along the ramp and the nearest stops the app's data names. */
