@@ -72,21 +72,71 @@ export function alongRamp(groups, data, who, at) {
   };
 }
 
-/** The ids of the `n` biggest bubbles inside the window [a, b]: these carry their name; the rest name themselves on hover. */
-export function labelled(bubbles, a, b, n) {
-  return new Set(bubbles.filter((x) => x.mid >= a && x.mid <= b).sort((x, y) => y.areaM2 - x.areaM2 || y.for - x.for).slice(0, n).map((x) => x.id));
+/** A name on 1, 2 ... up to `most` lines, each as even as its words allow: [{ lines, w }], `measure` giving a text's width. */
+export function wraps(name, measure, most) {
+  const words = name.split(" ");
+  const split = (from, n) => { // the narrowest way to set words[from..] on n lines
+    if (n === 1) { const t = words.slice(from).join(" "); return { lines: [t], w: measure(t) }; }
+    let best = null;
+    for (let k = from + 1; k <= words.length - n + 1; k++) {
+      const head = words.slice(from, k).join(" "), rest = split(k, n - 1), w = Math.max(measure(head), rest.w);
+      if (!best || w < best.w) best = { lines: [head, ...rest.lines], w };
+    }
+    return best;
+  };
+  return Array.from({ length: Math.min(most, words.length) }, (_, k) => split(0, k + 1));
 }
 
-/** A lane for each stream (0 nearest the line), so streams that overlap along the ramp never share one; most votes first. */
-export function lanes(streams) {
-  const ends = []; // per lane, where its last stream ends
-  const out = new Map();
-  for (const s of [...streams].sort((a, b) => b.net - a.net || a.s - b.s)) {
-    let k = 0;
-    const free = (lane) => !(lane ?? []).some(([x, y]) => !(s.s1 < x || y < s.s));
-    while (!free(ends[k])) k++;
-    (ends[k] ??= []).push([s.s, s.s1]);
-    out.set(s.id, k);
+/** Every thing with its name, so none needs a hover (Ira, 12/13). Each keeps its own place along the ramp and, in the
+ *  order given, moves away from the line until it and its name touch nothing already set. A thing is a circle { cx, r }
+ *  or a band { x0, x1, r } (its ends, and half its thickness). The name goes inside a circle that holds it; else right beside, left
+ *  beside or past the thing, whichever ends nearest the line; nearer its own thing than any other, and inside [0, W].
+ *  Its `anchor` is the side its lines share: the one by its thing, or their middle.
+ *  Returns, per id, how far the thing's middle is from the start (`d`) and its name's lines and box (d0 to d1). */
+export function settle(things, W, measure, lineH) {
+  const OWN = 3, OTHER = 8, BESIDE = 7, EDGE = 2; // pixels: a name to its own thing, to another thing, to another name, to the chart's edge
+  const solids = [], names = [], out = new Map();
+  // Each of these gives the stretch [from, to] of distances that something already set rules out, or null.
+  const across = (p, x0, x1) => ("cx" in p ? Math.max(0, x0 - p.cx, p.cx - x1) : Math.max(0, x0 - p.x1, p.x0 - x1));
+  const reach = (p, dx, room) => ("cx" in p ? Math.sqrt((p.r + room) ** 2 - dx * dx) : p.r + Math.sqrt(room * room - dx * dx)); // NaN: clear of it
+  const thingThing = (q, p) => {
+    const k = "cx" in q ? Math.sqrt((q.r + p.r + 1.5) ** 2 - (q.cx - p.cx) ** 2) : q.x1 + 4 > p.x0 && p.x1 + 4 > q.x0 ? q.r + p.r + 3 : NaN;
+    return k > 0 ? [p.d - k, p.d + k] : null;
+  };
+  const nameThing = (n, p) => { const k = reach(p, across(p, n.x0, n.x1), OTHER); return k > 0 ? [p.d - n.d1 - k, p.d - n.d0 + k] : null; };
+  const thingName = (q, m) => { const k = reach(q, across(q, m.x0, m.x1), OTHER); return k > 0 ? [m.d0 - k, m.d1 + k] : null; };
+  const nameName = (n, m) => (n.x1 + BESIDE > m.x0 && m.x1 + BESIDE > n.x0 ? [m.d0 - 3 - n.d1, m.d1 + 3 - n.d0] : null);
+  for (const t of things) {
+    const q = "cx" in t ? { ...t, x0: t.cx - t.r, x1: t.cx + t.r } : t;
+    const mid = (q.x0 + q.x1) / 2;
+    const ways = [];
+    for (const { lines, w } of wraps(t.name, measure, 4)) {
+      const h = lines.length * lineH, more = 3 * (lines.length - 1);
+      const add = (x0, d0, cost, anchor = "middle") => { if (x0 >= EDGE && x0 + w <= W - EDGE) ways.push({ lines, anchor, x0, x1: x0 + w, d0, d1: d0 + h, cost }); };
+      if ("cx" in q && Math.hypot(w / 2, h / 2) <= q.r) add(mid - w / 2, -h / 2, -1000);
+      if (lines.length > 3) continue;
+      add(q.x1 + OWN, -h / 2, more, "start");
+      add(q.x0 - OWN - w, -h / 2, more, "end");
+      add(Math.max(EDGE, Math.min(W - EDGE - w, mid - w / 2)), q.r + OWN - 1, more);
+    }
+    if (!ways.length) { // a name wider than the chart on three lines: still shown, past its thing
+      const { lines, w } = wraps(t.name, measure, 4).at(-1);
+      ways.push({ lines, anchor: "start", x0: EDGE, x1: EDGE + w, d0: q.r + OWN - 1, d1: q.r + OWN - 1 + lines.length * lineH, cost: 0 });
+    }
+    const own = [...solids.map((p) => thingThing(q, p)), ...names.map((m) => thingName(q, m))];
+    let best = null;
+    for (const n of ways) {
+      let d = Math.max(q.r, -n.d0); // the nearest place every stretch leaves free
+      const taken = [...own, ...solids.map((p) => nameThing(n, p)), ...names.map((m) => nameName(n, m))].filter(Boolean).sort((a, b) => a[0] - b[0]);
+      for (const [from, to] of taken) if (d > from && d < to) d = to;
+      const cost = d + Math.max(q.r, n.d1) + n.cost;
+      if (!best || cost < best.cost) best = { cost, d, n };
+    }
+    const { d, n } = best;
+    const name = { lines: n.lines, anchor: n.anchor, x0: n.x0, x1: n.x1, d0: n.d0 + d, d1: n.d1 + d };
+    solids.push({ ...q, d });
+    names.push(name);
+    out.set(t.id, { d, name, end: d + Math.max(q.r, n.d1) });
   }
   return out;
 }

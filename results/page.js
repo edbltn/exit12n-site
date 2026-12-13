@@ -6,7 +6,7 @@
 import { bubbleOpacity, build, rank, themes, where } from "./charts/model.js";
 import { offers, voteWords } from "./offers.js";
 import { formatHash, parseHash, sectionOf } from "./filters.js";
-import { alongRamp, byType, clampWindow, halfBar, keep, labelled, lanes, pageOf, radius, voteStep } from "./views.js";
+import { alongRamp, byType, clampWindow, halfBar, keep, pageOf, radius, settle, voteStep } from "./views.js?v=20261213";
 
 const REFRESH_S = 15;
 const API = "https://exit12n-api-shield.eric-72c.workers.dev/api/submissions";
@@ -122,6 +122,9 @@ function drawSquares(items) {
 
 // ---------- the bubbles along the ramp ----------
 let along = null; // what the chart draws, kept between zoom drags
+/** How wide a text is in the chart's own type, at `size` pixels. */
+const pen = document.createElement("canvas").getContext("2d");
+const ruler = (size) => { pen.font = `${size}px ${getComputedStyle($("along")).fontFamily}`; return (t) => pen.measureText(t).width; };
 let fullH = 0; // the chart's height for the whole ramp, for the filters on
 function drawAlong() {
   const box = $("along");
@@ -137,11 +140,16 @@ function drawAlong() {
   const maxArea = Math.max(1, ...bubbles.map((q) => q.areaM2));
   const mostB = Math.max(1, ...bubbles.map((q) => q.net));
   const mostS = Math.max(1, ...streams.map((q) => q.net));
-  // streams above the line, one lane each, most votes nearest the line
-  const lane = lanes(streams);
-  const LANE = N ? 9 : 11;
-  const nLanes = Math.max(0, ...lane.values()) + (streams.length ? 1 : 0);
-  const lineY = 34 + nLanes * LANE + 8;
+  const size = N ? 11 : 12, lineH = size + 2; // the names' type
+  const measure = ruler(size);
+  // streams above the line, each with its name, most votes nearest the line
+  const bands = [...streams].filter((q) => q.s1 >= a && q.s <= b).sort((p, q) => q.net - p.net || p.s - q.s).map((q) => {
+    const x0 = Math.max(X0, x(q.s)), x1 = Math.max(x0 + 3, Math.min(X1, x(q.s1)));
+    const r = Math.max(2.5, Math.min(8, q.widthM * 0.9)) / 2;
+    return { q, id: q.id, name: q.name, x0: x0 - r, x1: x1 + r, r }; // its round ends stand r past it
+  });
+  const up = settle(bands, W, measure, lineH);
+  const lineY = 24 + Math.max(0, ...[...up.values()].map((u) => u.end)) + 8;
   const parts = [];
   // the line and its sections
   const along0 = data.sections.filter((s) => !s.off);
@@ -154,46 +162,25 @@ function drawAlong() {
     if (w > name.length * 6.2) parts.push(`<text x="${((x0 + x1) / 2).toFixed(1)}" y="${lineY + 17}" font-size="${N ? 11 : 12}" fill="var(--ink-faint)" text-anchor="middle">${esc(name)}</text>`);
   }
   parts.push(`<text x="${X0}" y="12" font-size="11" fill="var(--ink-faint)">${Math.round(a)} m${a < 1 ? ", Henry Hudson Parkway" : ""}</text><text x="${X1}" y="12" font-size="11" fill="var(--ink-faint)" text-anchor="end">${Math.round(b)} m${b > L - 1 ? ", Saint Clair Place" : ""}</text>`);
-  // streams
-  for (const st of [...streams].sort((p, q) => lane.get(q.id) - lane.get(p.id))) {
-    if (st.s1 < a || st.s > b) continue;
-    const y = lineY - 10 - lane.get(st.id) * LANE;
-    const x0 = Math.max(X0, x(st.s)), x1 = Math.max(x0 + 3, Math.min(X1, x(st.s1)));
-    const th = Math.max(2.5, Math.min(LANE - 3, st.widthM * 0.9));
-    parts.push(`<line class="st" data-id="${esc(st.id)}" x1="${x0.toFixed(1)}" y1="${y}" x2="${x1.toFixed(1)}" y2="${y}" stroke="${colour(st)}" stroke-opacity="${bubbleOpacity(st.net, mostS).toFixed(2)}" stroke-width="${th.toFixed(1)}" stroke-linecap="round"/>`);
+  const write = ({ lines, anchor, x0, x1 }, top) => parts.push(`<text y="${(top + size - 1).toFixed(1)}" font-size="${size}" text-anchor="${anchor}" fill="var(--ink)" stroke="var(--paper)" stroke-width="3" paint-order="stroke" pointer-events="none">` +
+    lines.map((t, k) => `<tspan x="${({ start: x0, middle: (x0 + x1) / 2, end: x1 })[anchor].toFixed(1)}" dy="${k ? lineH : 0}">${esc(t)}</tspan>`).join("") + "</text>");
+  for (const { q, x0, x1, r } of bands) {
+    const y = (lineY - 8 - up.get(q.id).d).toFixed(1);
+    parts.push(`<line class="st" data-id="${esc(q.id)}" x1="${(x0 + r).toFixed(1)}" y1="${y}" x2="${(x1 - r).toFixed(1)}" y2="${y}" stroke="${colour(q)}" stroke-opacity="${bubbleOpacity(q.net, mostS).toFixed(2)}" stroke-width="${(r * 2).toFixed(1)}" stroke-linecap="round"/>`);
   }
-  // bubbles below the line: biggest placed first, each at its own place along, dropped until it touches nothing
-  const shown = bubbles.filter((q) => q.mid >= a - 1 && q.mid <= b + 1).map((q) => ({ ...q, r: radius(q.areaM2, maxArea, rMax), cx: x(q.mid) }));
-  const placed = [];
+  for (const { name } of up.values()) write(name, lineY - 8 - name.d1);
+  // bubbles below the line, each with its name: biggest set first, each at its own place along
   const top0 = lineY + 26;
-  for (const q of [...shown].sort((p, r) => r.r - p.r)) {
-    let y = top0 + q.r;
-    for (let guard = 0; guard < 400; guard++) {
-      const hit = placed.find((o) => Math.hypot(o.cx - q.cx, o.cy - y) < o.r + q.r + 1.5);
-      if (!hit) break;
-      y = hit.cy + Math.sqrt(Math.max(0, (hit.r + q.r + 1.6) ** 2 - (hit.cx - q.cx) ** 2)) + 0.5;
-    }
-    q.cy = y;
-    placed.push(q);
-  }
-  const named = labelled(shown, a, b, N ? 4 : 8);
-  for (const q of placed) parts.push(`<circle class="b" data-id="${esc(q.id)}" cx="${q.cx.toFixed(1)}" cy="${q.cy.toFixed(1)}" r="${q.r.toFixed(1)}" fill="${colour(q)}" fill-opacity="${bubbleOpacity(q.net, mostB).toFixed(2)}" stroke="${colour(q)}" stroke-width="1"/>`);
-  const boxes = []; // labels already written: a label that would overlap one is left to hover and tap
-  for (const q of placed.filter((p) => named.has(p.id)).sort((p, r) => r.r - p.r)) {
-    const tw = q.name.length * 6.4 + 6;
-    const fits = q.r * 2 > tw;
-    const y = fits ? q.cy + 4 : q.cy + q.r + 13;
-    const bx = { x0: q.cx - tw / 2, x1: q.cx + tw / 2, y0: y - 12, y1: y + 3 };
-    if (bx.x0 < 0 || bx.x1 > W || boxes.some((o) => bx.x0 < o.x1 && o.x0 < bx.x1 && bx.y0 < o.y1 && o.y0 < bx.y1)) continue;
-    boxes.push(bx);
-    parts.push(`<text x="${q.cx.toFixed(1)}" y="${y.toFixed(1)}" font-size="12" text-anchor="middle" fill="var(--ink)" stroke="var(--paper)" stroke-width="3" paint-order="stroke" pointer-events="none">${esc(q.name)}</text>`);
-  }
-  let H = Math.max(top0 + 40, ...placed.map((q) => q.cy + q.r + (named.has(q.id) ? 20 : 6)));
+  const shown = bubbles.filter((q) => q.mid >= a - 1 && q.mid <= b + 1).map((q) => ({ ...q, r: radius(q.areaM2, maxArea, rMax), cx: x(q.mid) })).sort((p, r) => r.r - p.r);
+  const down = settle(shown, W, measure, lineH);
+  for (const q of shown) parts.push(`<circle class="b" data-id="${esc(q.id)}" cx="${q.cx.toFixed(1)}" cy="${(top0 + down.get(q.id).d).toFixed(1)}" r="${q.r.toFixed(1)}" fill="${colour(q)}" fill-opacity="${bubbleOpacity(q.net, mostB).toFixed(2)}" stroke="${colour(q)}" stroke-width="1"/>`);
+  for (const { name } of down.values()) write(name, top0 + name.d0);
+  let H = Math.max(top0 + 40, ...[...down.values()].map((u) => top0 + u.end + 6));
   // while zoomed the chart keeps the height it has for the whole ramp, so the zoom window under it stays under the finger
   if (a <= 0.5 && b >= L - 0.5) fullH = H; else H = Math.max(H, fullH);
   const tip = $("tip");
   box.innerHTML = "";
-  box.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 ${W} ${H.toFixed(0)}" width="${W}" height="${H.toFixed(0)}" role="img" aria-label="${esc(`${placed.length} proposed things and ${streams.length} voted paths along the ramp, from ${Math.round(a)} to ${Math.round(b)} meters`)}">${parts.join("")}</svg>`);
+  box.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 ${W} ${H.toFixed(0)}" width="${W}" height="${H.toFixed(0)}" role="img" aria-label="${esc(`${shown.length} proposed things and ${streams.length} voted paths along the ramp, from ${Math.round(a)} to ${Math.round(b)} meters`)}">${parts.join("")}</svg>`);
   box.appendChild(tip);
   const offLine = off ? `${off} ${off === 1 ? "proposal stands" : "proposals stand"} off the ramp: in the rankings, not drawn here.` : "";
   $("zoom-tools").innerHTML = `${a > 0.5 || b < L - 0.5 ? `Showing ${Math.round(a)} to ${Math.round(b)} m.<button type="button" id="zoom-all">Whole ramp</button>` : "Showing the whole ramp."} ${offLine}`;
@@ -384,7 +371,7 @@ async function start() {
   });
   $("show-all").addEventListener("click", () => { open.offers = !open.offers; render(); });
   $("zoom-tools").addEventListener("click", (e) => { if (e.target.id === "zoom-all") { win = null; drawAlong(); } });
-  // hover (a mouse) or tap (a finger) names a bubble or a stream
+  // hover (a mouse) or tap (a finger) tells more of a bubble or a stream
   const chart = $("along");
   chart.addEventListener("pointerover", (e) => { const el = e.target.closest(".b, .st"); if (el && e.pointerType === "mouse") showTip(el, e); });
   chart.addEventListener("pointermove", (e) => { const el = e.target.closest(".b, .st"); if (el && e.pointerType === "mouse") showTip(el, e); });
@@ -397,6 +384,8 @@ async function start() {
   let width = innerWidth;
   addEventListener("resize", () => { if (innerWidth !== width && model) { width = innerWidth; render(); } });
   if (EMBED) { new ResizeObserver(sayHeight).observe(document.querySelector("main")); addEventListener("load", sayHeight); }
+  // the names are laid out by their width, so once the site's typeface is in they are laid out again
+  document.fonts.load('12px "DM Sans"').then(() => model && render(), () => {});
   await refresh();
   sayHeight();
   setInterval(refresh, REFRESH_S * 1000);
