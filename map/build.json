@@ -1,16 +1,16 @@
 {
- "build": "20261210T162859Z-75f3d78",
- "entry": "assets/index-BYl5iy7A.js",
+ "build": "20261213T183114Z-25741a3",
+ "entry": "assets/index-DLPThuir.js",
  "css": [
   "assets/index-53SV_Okd.css"
  ],
  "integrity": {
   "assets/20-route-in-a-worker-DDSwfMdG.js": "sha384-nyYeS4vbjZNppf0gQJHPvDA0avN1cl50sfmx1ybnntCrfA3RzWT/wEZQUFR3pS73",
   "assets/index-53SV_Okd.css": "sha384-vV9Fg0vxkgtxDN06spMK9aF1bym55xH1ROZ394CplxqMI7fmmuUrPDh+0QfFi5K4",
-  "assets/index-BYl5iy7A.js": "sha384-S7a6ml/FhPjh2Pa375nsDoSaPSEjTm/Z7GKlNoojDQUT3Fq2QNVoV1aOhRTKGXeX"
+  "assets/index-DLPThuir.js": "sha384-XxwtSNstJXdrgm/y5Lb+QOa4VpmkQz6i6OVXeM4LR983BFsE6tObiglGLcEEvt0k"
  },
- "content": "406ca49679de8702456ec01cc2e41e2c5dcfbf7e4fbd48a3926bb83e098d1137",
+ "content": "f947b49a88f50922189d25dd9b5ea0942627488f77800ea1e8298bf0e8b93a0a",
  "env": "production",
- "commit": "75f3d786b01716889e178ffeb40a7428368e197d",
+ "commit": "25741a38b70795f1a032a2a629db3b18bf3181f3",
  "area": ""
 }
