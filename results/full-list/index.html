@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full list of proposals: Exit 12N</title>
+<meta name="description" content="Every proposal the Exit 12N results rank, on one page: where it is along the ramp and its votes. Live.">
+<link rel="canonical" href="https://exit12n.org/results/full-list/">
+<meta property="og:title" content="Full list of proposals: Exit 12N">
+<meta property="og:description" content="Every proposal the Exit 12N results rank, on one page: where it is along the ramp and its votes. Live.">
+<meta property="og:url" content="https://exit12n.org/results/full-list/">
+<link rel="preload" href="/style/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style/site.css?v=20261124h">
+<link rel="stylesheet" href="/results/votes.css?v=20261217a">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<script>
+// Light by default; a reader's own choice (the toggle, top right) is remembered in this browser and applied before first paint.
+(function () {
+  var theme = 'light';
+  try { if (localStorage.getItem('sh-theme') === 'dark') theme = 'dark'; } catch (e) {}
+  document.documentElement.dataset.theme = theme;
+  if (theme === 'dark') {
+    document.querySelector('meta[name="theme-color"]').content = '#0f0f16';
+    document.querySelector('meta[name="color-scheme"]').content = 'dark';
+  }
+})();
+</script>
+<link rel="icon" href="/style/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/style/brand/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/style/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/style/brand/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/style/brand/apple-touch-icon.png">
+<style>
+main { --measure: 44rem; }
+.opening p, .summary { max-width: var(--measure); }
+#full-wrap { max-width: var(--measure); margin-top: 1.2rem; }
+table.top td { overflow-wrap: anywhere; }
+table.top th.n, table.top td.votes { width: 40%; }
+.status { font-size: var(--fs-small); color: var(--ink-faint); margin-top: 1.6rem; }
+.status.stale { color: var(--sienna-deep); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+  </button>
+  <div class="masthead-lockup">
+    <h1><a href="/"><img src="/style/brand/exit12n-logo-lockup-transparent.svg" alt="" class="lockup" width="1600" height="390"><span class="visually-hidden">Exit 12N</span></a></h1>
+  </div>
+  <div class="masthead-meta">
+    <span>The closed off-ramp at Riverside Park and West 125th Street</span>
+  </div>
+</header>
+<div class="rule-wrap"><div class="double-rule"></div></div>
+<nav class="section-nav" aria-label="Sections">
+  <a href="/#ramp">The ramp</a>
+  <a href="/#map">The map</a>
+  <a href="/results/" aria-current="page">Results</a>
+  <a href="/#data">Data</a>
+  <a href="/#write">Representatives</a>
+  <a href="/#story">Story</a>
+  <a href="/#thanks">Thanks</a>
+  <a href="/#gallery">Gallery</a>
+  <a class="nav-go" href="/map/?mode=vote">Open the map and vote</a>
+</nav>
+<main id="main" class="container">
+<section class="opening" aria-labelledby="full-head">
+<h2 class="kicker" id="full-head">Full list of proposals</h2>
+<p>Every proposal the <a id="back" href="../">results</a> rank, on one page, most votes first: its name, where it is along the ramp and how many people are for it and against it. Choose a name to see it on the map.</p>
+</section>
+<p class="summary" id="summary" aria-live="polite">Reading the map.</p>
+<div id="full-wrap">
+<table class="top" id="full"><thead><tr><th scope="col"><span class="visually-hidden">Rank</span></th><th scope="col">Proposal</th><th scope="col" class="n"><span class="vk-against">Against</span> &middot; <span class="vk-for">For</span></th></tr></thead><tbody></tbody></table>
+</div>
+<p class="status" id="status">Fetching the live data.</p>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="wordmark">Exit 12N</div>
+      <p class="foot-tag">A shared map of the closed off-ramp by Riverside Park.</p>
+    </div>
+    <div>
+      <div class="foot-head">The map</div>
+      <ul>
+        <li><a href="/map/?mode=vote">Open the map and vote</a></li>
+        <li><a href="/#results">Results</a></li>
+        <li><a href="/final/">The final map</a></li>
+        <li><a href="/#data">Data</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-head">Contact</div>
+      <ul>
+        <li><a href="mailto:brook@sphericalharmonics.org">brook@sphericalharmonics.org</a></li>
+        <li><a href="mailto:eric@sphericalharmonics.org">eric@sphericalharmonics.org</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">
+    <span>&copy; 2026 Spherical Harmonics Inc.</span>
+    <span>New York City</span>
+  </div>
+</footer>
+<script>
+// Theme toggle, top right. Light unless the reader picks dark.
+(function () {
+  var button = document.getElementById('theme-toggle');
+  if (!button) return;
+  var sync = function () {
+    var dark = document.documentElement.dataset.theme === 'dark';
+    button.setAttribute('aria-pressed', String(dark));
+    button.setAttribute('aria-label', dark ? 'Light mode' : 'Dark mode');
+    button.title = dark ? 'Light mode' : 'Dark mode';
+  };
+  button.addEventListener('click', function () {
+    var dark = document.documentElement.dataset.theme !== 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    try { localStorage.setItem('sh-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+</script>
+<script type="module" src="page.js?v=20261217a"></script>
+</body>
+</html>

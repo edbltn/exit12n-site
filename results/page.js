@@ -3,11 +3,12 @@
 // every drawing as a square shaded by its votes), the bubbles along the ramp (area, votes, the voted paths, a zoom window)
 // and what each group gets. Everything starts on; the address keeps what is switched off (#for=...&in=...).
 // Live: the drawings and votes come from the Exit 12N API every 15 seconds, read and grouped as the charts read them.
-import { bubbleOpacity, build, rank, themes, where } from "./charts/model.js";
+import { bubbleOpacity, build, themes, where } from "./charts/model.js";
 import { esc, mapLink, watch } from "./live.js";
 import { offers, voteWords } from "./offers.js";
 import { formatHash, parseHash, sectionOf } from "./filters.js";
-import { alongRamp, byType, clampWindow, halfBar, keep, pageOf, radius, settle, voteStep } from "./views.js?v=20261213b";
+import { mostVotes, rankedRowHtml, rankedRows } from "./ranked.js";
+import { alongRamp, byType, clampWindow, keep, pageOf, radius, settle, voteStep } from "./views.js?v=20261213b";
 
 const FIRST = 10; // rows shown before "Show all", in each list
 /** Proposals by votes, a page at a time (round 12): twenty in two tables of ten side by side; ten, one table, on a phone. */
@@ -69,21 +70,16 @@ const more = (key, n, total) => {
 
 // ---------- the rankings ----------
 function drawTop(groups) {
-  const ranked = rank(groups);
+  const ranked = rankedRows(groups, data, park);
   const per = perPage();
   const pg = pageOf(ranked, topPage, per);
   topPage = pg.page;
-  const most = Math.max(1, ...ranked.map((g) => Math.max(g.for, g.against)));
-  const bar = (n) => `<i style="width:${halfBar(n, most)}%"></i>`;
-  const row = (g, rankNo) => {
-    const sec = data.sections.find((s) => s.id === sectionOf(g, data.sections));
-    const times = g.members.length > 1 ? ` <span class="times">×${g.members.length}</span>` : "";
-    return `<tr><td class="rank">${rankNo}</td><td><a href="${mapLink(g.id)}" target="_top">${esc(g.name)}</a>${times}<span class="at">${esc(sec.off ? sec.name : `${sec.name}: ${where(g, park)}`)}</span></td>` +
-      `<td class="votes" aria-label="${esc(voteWords(g.for, g.against))}"><div class="bars"><span class="against">${g.against ? `<b>${g.against}</b>${bar(g.against)}` : ""}</span><span class="for">${g.for ? `${bar(g.for)}<b>${g.for}</b>` : ""}</span></div></td></tr>`;
-  };
+  const most = mostVotes(ranked);
+  const row = (r) => rankedRowHtml(r, most);
+  $("see-full-list").href = `full-list/${location.hash}`; // the full list keeps what is switched off here
   const left = pg.rows.slice(0, 10), right = pg.rows.slice(10);
-  $("top").tBodies[0].innerHTML = left.map((g, i) => row(g, pg.from + i)).join("") || `<tr><td></td><td>Nothing here yet.</td><td></td></tr>`;
-  $("top2").tBodies[0].innerHTML = right.map((g, i) => row(g, pg.from + 10 + i)).join("");
+  $("top").tBodies[0].innerHTML = left.map(row).join("") || `<tr><td></td><td>Nothing here yet.</td><td></td></tr>`;
+  $("top2").tBodies[0].innerHTML = right.map(row).join("");
   $("top2").hidden = !right.length;
   const nums = Array.from({ length: pg.pages }, (_, k) => `<button type="button" data-page="${k}"${k === pg.page ? ' aria-current="page"' : ""} aria-label="Page ${k + 1}">${k + 1}</button>`).join("");
   $("top-pages").innerHTML = pg.pages > 1

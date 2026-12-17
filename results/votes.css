@@ -24,3 +24,6 @@ table.top td.votes { width: 40%; }
 .bars b { font-weight: 400; flex: none; }
 .bars .for b { color: var(--vote-for); }
 .bars .against b { color: var(--vote-against); }
+
+/* 12/17: "see full list", beside the ranking's title */
+.view h3 .see-full-list { font-size: var(--fs-small); font-weight: 400; margin-left: 0.6rem; color: var(--lane-green); text-decoration: underline; text-decoration-thickness: 0.5px; text-underline-offset: 0.18em; }

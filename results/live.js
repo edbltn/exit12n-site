@@ -4,7 +4,7 @@ import { hasSupport } from "./has-support.js";
 
 const REFRESH_S = 15;
 const API = "https://exit12n-api-shield.eric-72c.workers.dev/api/submissions";
-const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+const LOCAL = typeof location !== "undefined" && ["localhost", "127.0.0.1"].includes(location.hostname); // (no location under `node --test`)
 const SOURCES = LOCAL ? ["/results/api/submissions", API] : [API];
 /** A proposal on the live map, as its share link opens it (Eric, 11/24 21:26: the links resolve to production, wherever
  *  this page is served): the map at exit12n.org/map/, `?p=` the proposal's whole id (82-link-to-a-proposal reads it). */
