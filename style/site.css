@@ -352,3 +352,10 @@ footer li { font-size: var(--fs-small); margin-bottom: 0.2rem; }
 /* Results in place on the front page (Eric, 11/24 21:29): the results page in a frame as tall as its content */
 .results-inline { margin-top: 0.8rem; }
 .results-frame { display: block; width: 100%; min-height: 70vh; border: 0; background: transparent; }
+
+/* The meetup banner at the very top of the front page: the logo's orange, ink text (6:1), the whole bar one link. */
+.event-banner { display: block; padding: 0.7rem var(--gutter); background: #f15c22; color: #111111; text-decoration: none; font-family: var(--serif); font-size: var(--fs-body); line-height: 1.35; text-align: center; }
+.event-banner strong { display: block; font-weight: 700; }
+.event-banner-go { font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; white-space: nowrap; }
+.event-banner:hover .event-banner-go, .event-banner:focus-visible .event-banner-go { text-decoration-thickness: 2px; }
+.event-banner:focus-visible { outline: 3px solid #111111; outline-offset: -3px; }
