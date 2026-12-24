@@ -1,5 +1,5 @@
 {
- "build": "20261222T004612Z-9f7d0f3",
+ "build": "20261224T025741Z-8dfc569",
  "entry": "assets/index-Ds7v6723.js",
  "css": [
   "assets/index-53SV_Okd.css"
@@ -11,6 +11,6 @@
  },
  "content": "c98b91a05cdae41c8580675a22b7bafee275d3bbf52b5947964153fefc449202",
  "env": "production",
- "commit": "9f7d0f34caaebe3c0afadec495b7185109931386",
+ "commit": "8dfc569c172e37036ee709ff3315996e693adf75",
  "area": ""
 }
