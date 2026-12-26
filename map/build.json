@@ -1,5 +1,5 @@
 {
- "build": "20261226T151714Z-2f5cdf0",
+ "build": "20261226T181241Z-ff8d04b",
  "entry": "assets/index-C6fGmCXP.js",
  "css": [
   "assets/index-53SV_Okd.css"
@@ -11,6 +11,6 @@
  },
  "content": "112d07705897f29fb4746d27bc4c799d28f44e74d53807830210276d7234a757",
  "env": "production",
- "commit": "2f5cdf089e028f162280d85778905db8c882c03b",
+ "commit": "ff8d04b07875eced25148615c5cb8a671afd2470",
  "area": ""
 }
