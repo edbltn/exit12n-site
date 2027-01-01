@@ -1,16 +1,16 @@
 {
- "build": "20270101T164818Z-0ff92fd",
- "entry": "assets/index-DMyoUL87.js",
+ "build": "20270101T173224Z-24fbab1",
+ "entry": "assets/index-BfX5cBPj.js",
  "css": [
-  "assets/index-DwUWIEEv.css"
+  "assets/index-CrLepLqH.css"
  ],
  "integrity": {
   "assets/20-route-in-a-worker-Cu1jdBNi.js": "sha384-/itt6vOLPYBoJN5MGISOykxuvA7c4Bar8EYktGlFx3lZMv5L3jQVv9BSkCc4V+x9",
-  "assets/index-DMyoUL87.js": "sha384-JbLVXR1USR1ghs68sZNDmWW1izm9XSpMbKhcJS2u4SsURcApH+k4KMJkASmNzqxK",
-  "assets/index-DwUWIEEv.css": "sha384-2Kt1fb8NSWn5LQ5yBa7OThK6Y9961M3Oad2vo6Fi58/4IHWNVK0i4XTxKK9K+3NW"
+  "assets/index-BfX5cBPj.js": "sha384-HL6kZmrfSBeS3Zy0rgpI66GP1atv4Cygi3c4cqJJMi9HBSQohYVah6kPgcm3mfGe",
+  "assets/index-CrLepLqH.css": "sha384-J+IFPsnPj/znpuSoxuiOCsYYAUGDpKBDPvSM87//fAh2K2s1/HbNVU8mvXzRDgoG"
  },
- "content": "8109e59c687857c90290433e5159d1fdd5b618f24fce6c0e08f53b7b8c904448",
+ "content": "03d734b019cb4538f8aa0a80f39f4c71112fe78d02b7c488ab39fb5da5cdfddb",
  "env": "production",
- "commit": "0ff92fd66ad0b54a485fa24b5e3d9944701aa66e",
+ "commit": "24fbab1d5d6f395b775089d29065fc7c1daa9fab",
  "area": ""
 }
