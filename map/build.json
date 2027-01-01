@@ -1,5 +1,5 @@
 {
- "build": "20270101T173224Z-24fbab1",
+ "build": "20270101T225910Z-f23c850",
  "entry": "assets/index-DdFBuMLT.js",
  "css": [
   "assets/index-CrLepLqH.css"
@@ -11,6 +11,6 @@
  },
  "content": "e783f58bb590555c9aad4cae693fcd3e04afd2fb5709b9bbfcf8ca8df0f6a58d",
  "env": "production",
- "commit": "24fbab1d5d6f395b775089d29065fc7c1daa9fab",
+ "commit": "f23c850654303db9603135890a1a05757950f7dd",
  "area": ""
 }
