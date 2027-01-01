@@ -19,6 +19,9 @@
 html { -webkit-text-size-adjust: 100%; }
 body { background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 1.125rem; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 main { max-width: 1228px; margin: 0 auto; padding: 1.4rem 24px 5rem; }
+/* the site's banner, at the size the other pages give it (/style/site.css, .masthead-banner) */
+.reimagine { display: block; width: fit-content; margin: 0 auto 1rem; }
+.reimagine img { display: block; height: calc(1.2955 * clamp(1.4rem, 6vw, 3rem)); width: auto; max-width: 100%; background: #2d28ff; }
 header a { display: inline-flex; align-items: center; gap: 0.7rem; color: inherit; text-decoration: none; }
 header a:hover span, header a:focus-visible span { text-decoration: underline; text-underline-offset: 0.2em; }
 header a:focus-visible, .pager button:focus-visible { outline: 2px solid var(--sienna); outline-offset: 3px; }
@@ -71,6 +74,7 @@ details.how summary:focus-visible { outline: 2px solid var(--sienna); outline-of
 </head>
 <body>
 <main>
+<a class="reimagine" href="/"><img src="/style/brand/reimagine-exit12n.svg" alt="Reimagine Exit 12N" width="3426" height="390"></a>
 <header><a href="https://sphericalharmonics.org" aria-label="Spherical Harmonics: the website"><img src="logo.png" alt="" width="44" height="44"><span>Spherical Harmonics</span></a></header>
 <h1 id="title">Exit 12N: what the map says so far</h1>
 <p class="meta"><a href="../" style="color:inherit">What the proposals offer each park user</a>, the newer view.</p>
