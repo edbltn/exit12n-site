@@ -43,12 +43,6 @@
     src: url("fonts/dm-sans-latin-wght-italic.woff2") format("woff2");
     font-weight: 100 1000; font-style: italic; font-display: swap;
 }
-/* Titan One is distributed under the SIL Open Font License; see fonts/Titan-One-OFL.txt. */
-@font-face {
-    font-family: "Titan One";
-    src: url("fonts/titan-one-latin.woff2") format("woff2");
-    font-weight: 400; font-style: normal; font-display: swap;
-}
 /* ---------- Tokens ---------- */
 :root {
     --fs-small: 0.9rem;
@@ -133,23 +127,10 @@ h1 { font-family: var(--display); letter-spacing: -0.01em; }
 .lead-post a { color: var(--lane-green); text-decoration: underline; text-decoration-thickness: 0.5px; text-underline-offset: 0.18em; }
 .masthead h1 { font-size: clamp(2.2rem, 6.2vw, 3.8rem); font-weight: 500; line-height: 1.02; text-wrap: balance; }
 .masthead h1 a { text-decoration: none; }
-/* The title echoes the lettering on the community walk poster. */
-.masthead h1 a { display: inline-block; }
-.masthead-title {
-    font-family: "Titan One", sans-serif;
-    font-size: clamp(1.4rem, 6vw, 3rem);
-    font-weight: 400;
-    line-height: 1.15;
-    color: #fff;
-    -webkit-text-stroke: 0.08em #f86020;
-    paint-order: stroke fill;
-    text-shadow: 0.04em 0.06em 0 #603018;
-    white-space: nowrap;
-}
-/* The campaign mark on the event blue beside "REIMAGINE" (Eric, Dec 2 ts 1796268684.510529): its white letters as tall as
-   Titan One's capitals (0.710 em) and on their baseline. The lockup's letters run from y 88.12 to 301.86 of its 390, so it
-   is 390 x 0.710 / 213.74 em tall and goes down by the 88.14 under its letters at that scale. */
-.masthead-mark { display: inline; width: auto; height: 1.2955em; vertical-align: -0.2928em; background: #2d28ff; }
+/* The one banner (27-draw-the-banner.py): a picture with its size given, in no line of text, so nothing moves as it or a font
+   loads, and its blue there first. */
+.masthead h1 a { display: block; width: fit-content; }
+.masthead-banner { display: block; height: calc(1.2955 * clamp(1.4rem, 6vw, 3rem)); width: auto; max-width: 100%; background: #2d28ff; }
 .masthead-meta {
     display: flex; justify-content: center; text-align: center; flex-wrap: wrap; gap: 0.25rem 1.5rem;
     max-width: var(--page); margin: 0.55rem auto 0;
